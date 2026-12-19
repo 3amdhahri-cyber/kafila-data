@@ -1,6 +1,6 @@
 # SABIL PRO — Privacy policy / Politique de confidentialité / Datenschutzerklärung
 
-Last updated / Mise à jour / Stand: 2026-12-19
+Last updated / Mise à jour / Stand: 2026-12-19 · Contact: contact@hlar.de
 
 [English](#english) · [Français](#français) · [Deutsch](#deutsch)
 
@@ -34,13 +34,13 @@ Quran texts, translations, recitations, the quiz and mosque data are downloaded 
 
 Settings › Delete my online data removes your quiz ranking, your events, your "I'm going", your juz in group khatmas and your anonymous account from the server. Uninstalling the app deletes everything stored on the phone.
 
-### Children
+### Age
 
-SABIL PRO is for a general audience and does not knowingly collect personal data from children.
+SABIL PRO is intended for adults (18 and over). It is not directed at children and does not knowingly collect personal data from them.
 
 ### Contact
 
-SABIL PRO is published by HLAR. For any question about your data, use the contact address shown on the app's store page.
+SABIL PRO is published by HLAR (hlar.de). For any question about your data, or to ask for its deletion, write to contact@hlar.de.
 
 ## Français
 
@@ -72,13 +72,13 @@ Les textes du Coran, les traductions, les récitations, le quiz et les données 
 
 Paramètres › Supprimer mes données en ligne efface du serveur votre classement au quiz, vos événements, vos « Je participe », vos juz dans les khatmas de groupe et votre compte anonyme. Désinstaller l'application efface tout ce qui est enregistré sur le téléphone.
 
-### Enfants
+### Âge
 
-SABIL PRO s'adresse à un public général et ne collecte pas sciemment de données personnelles d'enfants.
+SABIL PRO est destinée aux adultes (18 ans et plus). Elle ne s'adresse pas aux enfants et ne collecte pas sciemment leurs données personnelles.
 
 ### Contact
 
-SABIL PRO est publiée par HLAR. Pour toute question sur vos données, utilisez l'adresse de contact indiquée sur la page de l'application dans le store.
+SABIL PRO est publiée par HLAR (hlar.de). Pour toute question sur vos données, ou pour demander leur suppression, écrivez à contact@hlar.de.
 
 ## Deutsch
 
@@ -110,10 +110,10 @@ Korantexte, Übersetzungen, Rezitationen, das Quiz und Moschee-Daten werden von 
 
 Einstellungen › Meine Online-Daten löschen entfernt deine Quiz-Rangliste, deine Events, deine Zusagen, deine Juz in Gruppen-Khatmas und dein anonymes Konto vom Server. Wenn du die App deinstallierst, wird alles auf dem Handy gelöscht.
 
-### Kinder
+### Alter
 
-SABIL PRO richtet sich an ein allgemeines Publikum und sammelt nicht wissentlich Daten von Kindern.
+SABIL PRO richtet sich an Erwachsene (ab 18 Jahren). Die App ist nicht für Kinder bestimmt und sammelt nicht wissentlich Daten von Kindern.
 
 ### Kontakt
 
-SABIL PRO wird von HLAR herausgegeben. Bei Fragen zu deinen Daten nutze die Kontaktadresse auf der Store-Seite der App.
+SABIL PRO wird von HLAR (hlar.de) herausgegeben. Bei Fragen zu deinen Daten oder für einen Löschantrag schreib an contact@hlar.de.
