@@ -5,4 +5,9 @@ Built from OpenStreetMap by `tool/generate.py` (job on days 1 to 10 of each mont
 
 Data © OpenStreetMap contributors, licensed under the [ODbL](https://opendatacommons.org/licenses/odbl/).
 
-`quran/` : Arabic text (Tanzil) and translations in 16 languages (en de fr tr id ru zh vi bn it pt es nl pl da fa), built by `tool/quran.py`. `ur.json` and `ms.json` are no longer updated.
+## Quran
+
+`quran/ar.json`: Tanzil Quran Text (Uthmani), tanzil.net, verbatim copy.
+`quran/<lang>.json`: translations from [QuranEnc.com](https://quranenc.com) in 12 languages (en de fr tr zh pt es nl vi bn id fa),
+republished unchanged under its terms. Publisher and version of each translation are in `quran/index.json`.
+Footnotes follow the verse after U+001F. No translation with a clear permission is known yet for it, pl, ru and da.

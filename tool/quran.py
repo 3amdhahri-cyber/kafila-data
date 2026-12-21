@@ -5,7 +5,8 @@ quran/<lang>.json       one translation per app language, same shape
 quran/index.json        surah names and ayah counts, translations with author/source
 
 Sources: Arabic text from Tanzil.net (verbatim, with attribution); translations
-and surah info from github.com/fawazahmed0/quran-api.
+from QuranEnc.com (verbatim, with version); surah info from
+github.com/fawazahmed0/quran-api.
 """
 import json, os, sys, time, urllib.request
 
@@ -13,26 +14,14 @@ OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else 'quran')
 API = 'https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1'
 TANZIL = ('https://tanzil.net/pub/download/index.php?marks=true&sajdah=true&rub=false&tatweel=false'
           '&quranType=uthmani&outType=txt-2&agree=true')
-RTL = {'fa'}  # right-to-left languages: take the edition in their own script
-# ur and ms were removed on 21.12.2026 (ur.json was in Latin letters, ms.json was Malayalam).
-# Their old files stay in quran/ for apps that are not updated yet.
-LANGS = {  # app language -> (fawazahmed0 language name, preferred edition name parts)
-    'en': ('English', ['yusufaliorig', 'pickthall', 'yusufali']),
-    'de': ('German', ['bubenheim', 'aburida', 'rassoul']),
-    'fr': ('French', ['hamidullah', 'hamidul']),
-    'tr': ('Turkish', ['diyanet', 'yazir']),
-    'id': ('Indonesian', ['indonesianislam', 'indonesian']),
-    'ru': ('Russian', ['kuliev', 'porokhova']),
-    'zh': ('Chinese', ['majian', 'jian']),
-    'vi': ('Vietnamese', ['hassan', 'rowwad']),
-    'bn': ('Bengali', ['muhiuddinkhan', 'zohurulhoque', 'taisirulquran']),
-    'it': ('Italian', ['hamzarobertopic']),
-    'pt': ('Portuguese', ['helminasr', 'samirelhayek']),
-    'es': ('Spanish', ['muhammadisagarc', 'juliocortes', 'raulgonzalezbor']),
-    'nl': ('Dutch', ['sofianssiregar', 'fredleemhuis']),
-    'pl': ('Polish', ['jozefabielawski']),
-    'da': ('Danish', ['hadiabdollahian', 'vandetaal']),
-    'fa': ('Persian', ['islamhousecompe', 'mohammadmahdifo']),
+QURANENC = 'https://quranenc.com/api/v1'
+# app language -> QuranEnc translation key. QuranEnc allows republication if the
+# text is not changed, and publisher, source and version are named (see the
+# terms on quranenc.com). No permitted translation known for it, pl, ru, da.
+LANGS = {
+    'en': 'english_rwwad', 'de': 'german_rwwad', 'fr': 'french_rashid', 'tr': 'turkish_rwwad',
+    'zh': 'chinese_suliman', 'pt': 'portuguese_nasr', 'es': 'spanish_garcia', 'nl': 'dutch_center',
+    'vi': 'vietnamese_rwwad', 'bn': 'bengali_rwwad', 'id': 'indonesian_affairs', 'fa': 'persian_ih',
 }
 
 
@@ -83,25 +72,32 @@ def main():
         ar_src = 'Quran text via fawazahmed0/quran-api (ara-quranuthmanihaf)'
     kb = dump('ar.json', ar)
     translations = {}
-    editions = json.loads(get(f'{API}/editions.json'))
-    for lang, (lname, prefs) in LANGS.items():
-        cands = [e for e in editions.values() if e['language'].startswith(lname)
-                 and not e['name'].endswith(('-la', '-lad'))
-                 and e.get('direction', 'ltr') == ('rtl' if lang in RTL else 'ltr')]
-        if not cands:
-            print(lang, 'no edition'); continue
-        cands.sort(key=lambda e: next((i for i, p in enumerate(prefs) if p in e['name'].lower()), 99))
-        ed = cands[0]
+    meta = {t['key']: t for t in json.loads(get(f'{QURANENC}/translations/list'))['translations']}
+    counts = [len(x) for x in ar]
+    failed = []
+    for lang, key in LANGS.items():
         try:
-            verses = json.loads(get(f"{API}/editions/{ed['name']}.json"))['quran']
-            data = shape(verses)
-            assert sum(len(x) for x in data) == 6236
+            data = []
+            for n in range(1, 115):
+                rows = json.loads(get(f'{QURANENC}/translation/sura/{key}/{n}'))['result']
+                rows.sort(key=lambda r: int(r['aya']))
+                assert [int(r['aya']) for r in rows] == list(range(1, counts[n - 1] + 1)), n
+                assert all(r['translation'].strip() for r in rows), f'empty {n}'
+                # text unchanged; footnotes (if any) follow after U+001F
+                data.append([r['translation'] + ('\x1f' + r['footnotes'] if (r.get('footnotes') or '').strip() else '')
+                             for r in rows])
+                time.sleep(0.15)
         except Exception as e:  # noqa
-            print(lang, 'failed', e); continue
-        translations[lang] = {'author': ed.get('author', ''), 'edition': ed['name'], 'kb': dump(f'{lang}.json', data),
-                              'source': 'github.com/fawazahmed0/quran-api'}
-        print(lang, ed['name'], ed.get('author'))
-    dump('index.json', {'v': 1, 'updated': time.strftime('%Y-%m-%d'), 'surahs': surahs,
+            print(lang, 'failed', repr(e)); failed.append(lang); continue
+        t = meta[key]
+        translations[lang] = {'author': t['title'], 'edition': key, 'version': t['version'],
+                              'about': t['description'], 'kb': dump(f'{lang}.json', data), 'source': 'QuranEnc.com'}
+        print(lang, key, t['version'], sum('\x1f' in v for x in data for v in x), 'footnotes')
+    assert not failed, failed
+    for f in os.listdir(OUT):
+        if f.endswith('.json') and f[:-5] not in {*LANGS, 'ar', 'index'}:
+            os.remove(os.path.join(OUT, f))
+    dump('index.json', {'v': 2, 'updated': time.strftime('%Y-%m-%d'), 'surahs': surahs,
                         'arabic': {'kb': kb, 'source': ar_src}, 'translations': translations})
     print('done', len(translations), 'translations')
 
