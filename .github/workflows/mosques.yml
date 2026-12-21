@@ -2,7 +2,8 @@
 name: Mosque data
 on:
   schedule:
-    - cron: '17 3 * * *'
+    # Days 1 to 10 of each month only: every country gets one refresh per month.
+    - cron: '17 3 1-10 * *'
   workflow_dispatch:
   push:
     branches: [main]

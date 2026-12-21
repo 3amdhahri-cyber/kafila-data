@@ -13,6 +13,9 @@ OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else 'quran')
 API = 'https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1'
 TANZIL = ('https://tanzil.net/pub/download/index.php?marks=true&sajdah=true&rub=false&tatweel=false'
           '&quranType=uthmani&outType=txt-2&agree=true')
+RTL = {'fa'}  # right-to-left languages: take the edition in their own script
+# ur and ms were removed on 21.12.2026 (ur.json was in Latin letters, ms.json was Malayalam).
+# Their old files stay in quran/ for apps that are not updated yet.
 LANGS = {  # app language -> (fawazahmed0 language name, preferred edition name parts)
     'en': ('English', ['yusufaliorig', 'pickthall', 'yusufali']),
     'de': ('German', ['bubenheim', 'aburida', 'rassoul']),
@@ -22,9 +25,14 @@ LANGS = {  # app language -> (fawazahmed0 language name, preferred edition name 
     'ru': ('Russian', ['kuliev', 'porokhova']),
     'zh': ('Chinese', ['majian', 'jian']),
     'vi': ('Vietnamese', ['hassan', 'rowwad']),
-    'ur': ('Urdu', ['jalandhry', 'junagarhi', 'maududi']),
-    'ms': ('Malay', ['basmeih', 'abdullahmuhammadbasmeih']),
     'bn': ('Bengali', ['muhiuddinkhan', 'zohurulhoque', 'taisirulquran']),
+    'it': ('Italian', ['hamzarobertopic']),
+    'pt': ('Portuguese', ['helminasr', 'samirelhayek']),
+    'es': ('Spanish', ['muhammadisagarc', 'juliocortes', 'raulgonzalezbor']),
+    'nl': ('Dutch', ['sofianssiregar', 'fredleemhuis']),
+    'pl': ('Polish', ['jozefabielawski']),
+    'da': ('Danish', ['hadiabdollahian', 'vandetaal']),
+    'fa': ('Persian', ['islamhousecompe', 'mohammadmahdifo']),
 }
 
 
@@ -78,7 +86,8 @@ def main():
     editions = json.loads(get(f'{API}/editions.json'))
     for lang, (lname, prefs) in LANGS.items():
         cands = [e for e in editions.values() if e['language'].startswith(lname)
-                 and not e['name'].endswith(('-la', '-lad')) and e.get('direction', 'ltr') == 'ltr']
+                 and not e['name'].endswith(('-la', '-lad'))
+                 and e.get('direction', 'ltr') == ('rtl' if lang in RTL else 'ltr')]
         if not cands:
             print(lang, 'no edition'); continue
         cands.sort(key=lambda e: next((i for i, p in enumerate(prefs) if p in e['name'].lower()), 99))

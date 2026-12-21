@@ -24,7 +24,7 @@ SERVERS = [
     'https://overpass.private.coffee/api/interpreter',
 ]
 UA = 'Kafila-dataset/1.0 (monthly offline extract; prayer times app)'
-REFRESH_DAYS = 30
+REFRESH_DAYS = 25   # with the cron of days 1-10: every country is refreshed once a month
 
 # Priority first (Kafila's first users), then the rest of the world.
 PRIORITY = ['DE','BE','NL','LU','FR','AT','CH','DK','GB','IT','ES','SE','NO','PL','CZ','TR','TN','DZ','MA','EG',
